@@ -1,0 +1,84 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+    /* Navy dark header */
+    --navy: 0.18 0.055 243;
+    --navy-mid: 0.22 0.06 243;
+    /* Page background */
+    --background: 0.965 0.008 243;
+    --foreground: 0.18 0.04 243;
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.04 243;
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.04 243;
+    /* Accent blue */
+    --primary: 0.52 0.185 260;
+    --primary-foreground: 1 0 0;
+    --secondary: 0.93 0.015 243;
+    --secondary-foreground: 0.25 0.05 243;
+    --muted: 0.93 0.012 243;
+    --muted-foreground: 0.52 0.03 243;
+    --accent: 0.93 0.015 243;
+    --accent-foreground: 0.25 0.05 243;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 1 0 0;
+    --border: 0.88 0.015 243;
+    --input: 0.88 0.015 243;
+    --ring: 0.52 0.185 260;
+    /* Status */
+    --status-pending: 0.75 0.15 62;
+    --status-printed: 0.65 0.15 145;
+    /* Chart */
+    --chart-1: 0.52 0.185 260;
+    --chart-2: 0.65 0.15 145;
+    --chart-3: 0.75 0.15 62;
+    --chart-4: 0.577 0.245 27.325;
+    --chart-5: 0.7 0.1 300;
+    /* Sidebar */
+    --sidebar: 0.18 0.055 243;
+    --sidebar-foreground: 0.92 0.02 243;
+    --sidebar-primary: 0.52 0.185 260;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.24 0.06 243;
+    --sidebar-accent-foreground: 0.92 0.02 243;
+    --sidebar-border: 0.28 0.05 243;
+    --sidebar-ring: 0.52 0.185 260;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+}
+
+@layer utilities {
+  .bg-navy {
+    background-color: oklch(var(--navy));
+  }
+  .bg-navy-mid {
+    background-color: oklch(var(--navy-mid));
+  }
+  .text-navy {
+    color: oklch(var(--navy));
+  }
+  .badge-pending {
+    background-color: oklch(var(--status-pending) / 0.15);
+    color: oklch(0.48 0.12 62);
+    border: 1px solid oklch(var(--status-pending) / 0.3);
+  }
+  .badge-printed {
+    background-color: oklch(var(--status-printed) / 0.12);
+    color: oklch(0.38 0.12 145);
+    border: 1px solid oklch(var(--status-printed) / 0.3);
+  }
+}
